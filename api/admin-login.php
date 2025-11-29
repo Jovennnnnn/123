@@ -18,6 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Check if janitor is logged in - if so, reject admin login attempt
+if (isJanitor()) {
+    $response['message'] = 'You are currently logged in as Janitor. Please logout first to login as Admin.';
+    echo json_encode($response);
+    exit;
+}
+
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
 $password = isset($_POST['password']) ? trim($_POST['password']) : '';
 
